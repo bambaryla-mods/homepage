@@ -1,0 +1,72 @@
+#!/usr/bin/env bash
+# Integrity check for the Bambaryla Mods homepage.
+# 1. Every asset referenced by index.html exists.
+# 2. Every external link matches the expected mod URLs exactly.
+# 3. The font referenced by style.css exists, and the page has 10 cards / 20 buttons.
+set -u
+cd "$(dirname "$0")/.."
+fail=0
+
+# --- 1. asset references resolve ---
+while IFS= read -r ref; do
+  if [ ! -f "$ref" ]; then
+    echo "MISSING asset: $ref"
+    fail=1
+  fi
+done < <(grep -oE '(src|href)="assets/[^"]+"' index.html | sed 's/^[a-z]*="//;s/"$//')
+
+# --- 2. external links are exactly the expected 20 ---
+expected=(
+  "https://steamcommunity.com/sharedfiles/filedetails/?id=3787547731"
+  "https://bambaryla-mods.github.io/AllBambaArmors/"
+  "https://steamcommunity.com/sharedfiles/filedetails/?id=3782391721"
+  "https://bambaryla-mods.github.io/AllBambaGuns/"
+  "https://steamcommunity.com/sharedfiles/filedetails/?id=3726524693"
+  "https://bambaryla-mods.github.io/AllBambaMelee/"
+  "https://steamcommunity.com/sharedfiles/filedetails/?id=3800286808"
+  "https://bambaryla-mods.github.io/AllBambaTurrets/"
+  "https://steamcommunity.com/sharedfiles/filedetails/?id=3844019895"
+  "https://bambaryla-mods.github.io/RimworldBeyondOurReach/"
+  "https://steamcommunity.com/sharedfiles/filedetails/?id=3844014591"
+  "https://bambaryla-mods.github.io/ResourceGeneratorFramework/"
+  "https://steamcommunity.com/sharedfiles/filedetails/?id=3843741355"
+  "https://bambaryla-mods.github.io/rimworldExpeditions/"
+  "https://steamcommunity.com/sharedfiles/filedetails/?id=3828217997"
+  "https://bambaryla-mods.github.io/RimworldTechLeveler/"
+  "https://steamcommunity.com/sharedfiles/filedetails/?id=3536014093"
+  "https://bambaryla-mods.github.io/EvenMoreLinkables/"
+  "https://steamcommunity.com/sharedfiles/filedetails/?id=3231387549"
+  "https://bambaryla-mods.github.io/VanillaChemfuelExpandedPlusUltra/"
+  "https://github.com/bambaryla-mods"
+)
+while IFS= read -r url; do
+  found=0
+  for e in "${expected[@]}"; do
+    [ "$url" = "$e" ] && found=1 && break
+  done
+  if [ "$found" = 0 ]; then
+    echo "UNEXPECTED link: $url"
+    fail=1
+  fi
+done < <(grep -oE 'href="https?://[^"]+"' index.html | sed 's/^href="//;s/"$//')
+for e in "${expected[@]}"; do
+  grep -qF "href=\"$e\"" index.html || { echo "MISSING link: $e"; fail=1; }
+done
+
+# --- 3. font file, card and button counts ---
+font=$(grep -oE 'url\("[^"]+\.ttf"\)' style.css | sed 's/^url("//;s/")$//')
+if [ -z "$font" ] || [ ! -f "$font" ]; then
+  echo "MISSING font file: $font"
+  fail=1
+fi
+cards=$(grep -c 'class="card"' index.html)
+btns=$(grep -c 'class="btn' index.html)
+[ "$cards" = 10 ] || { echo "Expected 10 cards, found $cards"; fail=1; }
+[ "$btns" = 20 ] || { echo "Expected 20 buttons, found $btns"; fail=1; }
+
+if [ "$fail" = 0 ]; then
+  echo "PASS: all assets resolve, all links match the expected mod URLs, font present, 10 cards / 20 buttons."
+else
+  echo "FAIL"
+fi
+exit $fail
