@@ -15,6 +15,14 @@ while IFS= read -r ref; do
   fi
 done < <(grep -oE '(src|href)="assets/[^"]+"' index.html | sed 's/^[a-z]*="//;s/"$//')
 
+# --- 1b. every card has an image, and every image is a real JPEG ---
+imgs=$(grep -c 'src="assets/images/' index.html)
+[ "$imgs" = 10 ] || { echo "Expected 10 card images, found $imgs"; fail=1; }
+while IFS= read -r ref; do
+  magic=$(head -c 2 "$ref" | od -An -tx1 | tr -d ' \n')
+  [ "$magic" = "ffd8" ] || { echo "NOT A JPEG: $ref"; fail=1; }
+done < <(grep -oE 'src="assets/images/[^"]+"' index.html | sed 's/^src="//;s/"$//')
+
 # --- 2. external links are exactly the expected 20 ---
 expected=(
   "https://steamcommunity.com/sharedfiles/filedetails/?id=3787547731"
