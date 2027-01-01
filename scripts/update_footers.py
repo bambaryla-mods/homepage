@@ -32,7 +32,7 @@ MODS = [
     ("bambal-logistics", "Bambal Logistics", None, "3865879077"),
     ("stuffed-mechs", "Bamba Stuffed Mechanoids Reimagined", "bambaStuffedMechs", None),
     ("me-xenotypes", "Mass Effect Xenotypes", None, "3019599757"),
-    ("m2ex", "SS6.3 for M2EX", "m2ex-total-mod", None),
+    ("m2ex", "EaW (Europe at War)", "m2ex-total-mod", None),
 ]
 
 
