@@ -58,3 +58,14 @@ footer on each mod site; the homepage becomes the hub that footer will point to.
 - Exact grid behavior (min card width, hover treatment), image sizing and
   compression, favicon, footer wording.
 - Dark mode via `prefers-color-scheme`, as the mod sites do.
+
+## Update 2027-01-01: full mod list
+
+Scope grew from the footer 10 to every published mod (settled with the author):
+the original 10 plus Comm Recruiter, Outsourcing, BambaLoadout, Bambal Logistics
+(Workshop only), Bamba Stuffed Mechanoids Reimagined (GitHub Pages only, not yet
+on the Workshop), Mass Effect Xenotypes (Workshop only), and SS6.3 for M2EX (a
+Medieval II: Total War guides site, GitHub Pages only). WD2 was excluded by the
+author. Cards show the buttons that exist for each mod. Every mod site's
+"Other Bamba Mods" footer now lists all mods minus itself plus a homepage link;
+scripts/update_footers.py in this repo regenerates those footers from one list.
