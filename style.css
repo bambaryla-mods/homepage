@@ -80,8 +80,7 @@ h1, h2 { line-height: 1.2; }
 
 .card img {
   width: 100%;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
+  height: auto;
   display: block;
   border-bottom: 1px solid var(--line);
 }
