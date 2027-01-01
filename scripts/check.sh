@@ -83,6 +83,11 @@ btns=$(grep -c 'class="btn' index.html)
 [ "$cards" = 17 ] || { echo "Expected 17 cards, found $cards"; fail=1; }
 [ "$btns" = 30 ] || { echo "Expected 30 buttons, found $btns"; fail=1; }
 
+# --- 3b. HTML comments must be balanced ---
+opens=$(grep -o '<!--' index.html | wc -l)
+closes=$(grep -o -- '-->' index.html | wc -l)
+[ "$opens" = "$closes" ] || { echo "Unbalanced HTML comments: $opens openers, $closes closers"; fail=1; }
+
 # --- 4. active update panels must be filled in ---
 python - "$0" <<'PYEOF'
 import re, sys
