@@ -2,7 +2,7 @@
 # Integrity check for the Bambaryla Mods homepage.
 # 1. Every asset referenced by index.html exists.
 # 2. Every external link matches the expected mod URLs exactly.
-# 3. The font referenced by style.css exists, and the page has 10 cards / 20 buttons.
+# 3. The font referenced by style.css exists, and the page has 17 cards / 30 buttons.
 set -u
 cd "$(dirname "$0")/.."
 fail=0
@@ -17,7 +17,7 @@ done < <(grep -oE '(src|href)="assets/[^"]+"' index.html | sed 's/^[a-z]*="//;s/
 
 # --- 1b. every card has an image, and every image is a real JPEG ---
 imgs=$(grep -c 'src="assets/images/' index.html)
-[ "$imgs" = 10 ] || { echo "Expected 10 card images, found $imgs"; fail=1; }
+[ "$imgs" = 17 ] || { echo "Expected 17 card images, found $imgs"; fail=1; }
 while IFS= read -r ref; do
   magic=$(head -c 2 "$ref" | od -An -tx1 | tr -d ' \n')
   [ "$magic" = "ffd8" ] || { echo "NOT A JPEG: $ref"; fail=1; }
@@ -44,7 +44,18 @@ expected=(
   "https://steamcommunity.com/sharedfiles/filedetails/?id=3536014093"
   "https://bambaryla-mods.github.io/EvenMoreLinkables/"
   "https://steamcommunity.com/sharedfiles/filedetails/?id=3231387549"
+  "https://steamcommunity.com/sharedfiles/filedetails/?id=3231387549"
   "https://bambaryla-mods.github.io/VanillaChemfuelExpandedPlusUltra/"
+  "https://steamcommunity.com/sharedfiles/filedetails/?id=3867512354"
+  "https://bambaryla-mods.github.io/rimworldCommRecruiter/"
+  "https://steamcommunity.com/sharedfiles/filedetails/?id=3867476637"
+  "https://bambaryla-mods.github.io/outsourcing/"
+  "https://steamcommunity.com/sharedfiles/filedetails/?id=3866749002"
+  "https://bambaryla-mods.github.io/BambaLoadout/"
+  "https://steamcommunity.com/sharedfiles/filedetails/?id=3865879077"
+  "https://bambaryla-mods.github.io/bambaStuffedMechs/"
+  "https://steamcommunity.com/sharedfiles/filedetails/?id=3019599757"
+  "https://bambaryla-mods.github.io/m2ex-total-mod/"
   "https://github.com/bambaryla-mods"
 )
 while IFS= read -r url; do
@@ -69,11 +80,11 @@ if [ -z "$font" ] || [ ! -f "$font" ]; then
 fi
 cards=$(grep -c 'class="card"' index.html)
 btns=$(grep -c 'class="btn' index.html)
-[ "$cards" = 10 ] || { echo "Expected 10 cards, found $cards"; fail=1; }
-[ "$btns" = 20 ] || { echo "Expected 20 buttons, found $btns"; fail=1; }
+[ "$cards" = 17 ] || { echo "Expected 17 cards, found $cards"; fail=1; }
+[ "$btns" = 30 ] || { echo "Expected 30 buttons, found $btns"; fail=1; }
 
 if [ "$fail" = 0 ]; then
-  echo "PASS: all assets resolve, all links match the expected mod URLs, font present, 10 cards / 20 buttons."
+  echo "PASS: all assets resolve, all links match the expected mod URLs, font present, 17 cards / 30 buttons."
 else
   echo "FAIL"
 fi
