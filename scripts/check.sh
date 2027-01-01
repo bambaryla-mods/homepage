@@ -83,6 +83,24 @@ btns=$(grep -c 'class="btn' index.html)
 [ "$cards" = 17 ] || { echo "Expected 17 cards, found $cards"; fail=1; }
 [ "$btns" = 30 ] || { echo "Expected 30 buttons, found $btns"; fail=1; }
 
+# --- 4. active update panels must be filled in ---
+python - "$0" <<'PYEOF'
+import re, sys
+html = open('index.html', encoding='utf-8').read()
+html = re.sub(r'<!--.*?-->', '', html, flags=re.S)  # commented-out templates are inactive
+panels = re.findall(r'<details class="update">.*?</details>', html, flags=re.S)
+for i, p in enumerate(panels, 1):
+    date = re.search(r'<p class="update-date">\s*([^<]*?)\s*</p>', p)
+    texts = re.findall(r'<p>([^<]*)</p>', p)
+    filled_date = date and len(date.group(1)) >= 4 and date.group(1).lower() != 'date'
+    filled_text = any(len(t.strip()) >= 10 and t.strip() != 'What changed.' for t in texts)
+    if not (filled_date and filled_text):
+        print('UPDATE PANEL %d IS EMPTY OR PLACEHOLDER' % i)
+        sys.exit(1)
+print('update panels: %d active, all filled in' % len(panels))
+PYEOF
+[ $? = 0 ] || fail=1
+
 if [ "$fail" = 0 ]; then
   echo "PASS: all assets resolve, all links match the expected mod URLs, font present, 17 cards / 30 buttons."
 else

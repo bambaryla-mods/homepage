@@ -107,6 +107,27 @@ h1, h2 { line-height: 1.2; }
 .card h2 { font-size: 1.15rem; margin: 0; padding: 14px 16px 0.8em; }
 
 .buttons { display: flex; flex-wrap: wrap; gap: 10px; margin: auto 0 0; padding: 0 16px 16px; }
+
+/* Latest update panel (active only on cards with an update filled in) */
+.card details.update { border-top: 1px solid var(--line); margin-top: 10px; }
+.update summary {
+  cursor: pointer;
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 8px 16px 10px;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  user-select: none;
+}
+.update summary::-webkit-details-marker { display: none; }
+.update summary::after { content: "▸"; transition: transform 0.12s ease; }
+.update[open] summary::after { transform: rotate(90deg); }
+.update-body { padding: 0 16px 14px; font-size: 0.93rem; }
+.update-body p { margin: 0 0 6px; }
+.update-date { color: var(--muted); font-size: 0.85rem; }
 .btn {
   display: inline-block;
   padding: 8px 16px;

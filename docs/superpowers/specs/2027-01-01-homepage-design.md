@@ -69,3 +69,11 @@ Medieval II: Total War guides site, GitHub Pages only). WD2 was excluded by the
 author. Cards show the buttons that exist for each mod. Every mod site's
 "Other Bamba Mods" footer now lists all mods minus itself plus a homepage link;
 scripts/update_footers.py in this repo regenerates those footers from one list.
+
+## Update 2027-01-01 (b): expandable update panels
+
+Every card carries a native <details class="update"> "Latest update" panel at
+its bottom. The panel ships commented out (inactive); when a mod gets an
+update, the author uncomments the block in that card and fills in the date
+and text. check.sh fails if an active panel is empty or still holds the
+placeholder text.
